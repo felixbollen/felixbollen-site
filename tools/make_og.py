@@ -8,7 +8,7 @@ def ttf(n):
     p = "/tmp/ogf/%s.ttf" % n
     if not os.path.exists(p): f = TTFont(f"{ST}/fonts/{n}.woff2"); f.flavor = None; f.save(p)
     return p
-SUP, MED = ttf("hero-super"), ttf("hero-medium")
+SUP, MED = ttf("hanken-900"), ttf("hanken-500")
 mono = Image.open(io.BytesIO(subprocess.run(["rsvg-convert", "-h", "64", f"{ST}/l/fb-logo.svg"], capture_output=True).stdout)).convert("RGBA")
 a = mono.split()[3]; mono = Image.new("RGBA", mono.size, "white"); mono.putalpha(a)
 for f in glob.glob(R + "/content/projects/*.json"):

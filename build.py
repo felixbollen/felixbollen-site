@@ -74,7 +74,7 @@ def head(title, desc, path, og="/v/gk-home.jpg", style="", extra="", ld="", ogim
 <meta property="og:image" content="https://felixbollen.com{ogimg}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(title)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="https://felixbollen.com{ogimg}">
 <meta name="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
-<link rel="preload" href="/fonts/hero-super.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/hero-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-900.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/hanken-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?{VER}">{f"<style>:root{{{style}}}</style>" if style else ""}{extra}{ld}</head><body>{SPRITE}'''
 
 def header(ov=False, lt=False):

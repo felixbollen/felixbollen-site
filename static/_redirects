@@ -1,1 +1,9 @@
 /work/thaler-see-garten/* / 301
+# Per-application tracking links: use felixbollen.com/go/<company> in each application
+/go/sawo /?utm_source=sawo&utm_medium=application&utm_campaign=job 302
+/go/saunamo /?utm_source=saunamo&utm_medium=application&utm_campaign=job 302
+/go/nng /?utm_source=neue-nationalgalerie&utm_medium=application&utm_campaign=job 302
+/go/hansagarten24 /?utm_source=hansagarten24&utm_medium=application&utm_campaign=job 302
+/go/linkedin /?utm_source=linkedin&utm_medium=profile&utm_campaign=profile 302
+/go/cv /?utm_source=cv&utm_medium=pdf&utm_campaign=cv 302
+/go/* /?utm_source=:splat&utm_medium=application&utm_campaign=job 302

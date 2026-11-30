@@ -84,9 +84,9 @@ def header(ov=False, lt=False):
 FOOT = f'''<footer class="ft"><div class="r"><a href="/" aria-label="Home">{FBS}</a><span>© 2026 Felix Bollen. <a href="/services/">Freelance graphic designer, art director & marketing consultant</a>, Berlin & London · <a href="/de/" hreflang="de">Deutsch</a></span>
 <span><a href="mailto:{esc(EMAIL)}">{esc(EMAIL)}</a> · {"".join(f'<a href="{esc(u)}" rel="me noopener" target="_blank">LinkedIn</a> · ' for u in HOME.get("same_as", []) if "linkedin" in u)}<button id="imp">Imprint & privacy</button></span></div></footer>
 <dialog id="impd"><h3>Imprint</h3><p><b>Felix Bollen</b><br>Felix Bollen Graphic Design<br>Richmond, London, United Kingdom<br>{esc(EMAIL)}</p>
-<h3 style="margin-top:20px">Privacy</h3><p>No cookies, trackers or analytics. Fonts are hosted on this site. The Gleis//Garten page embeds a Vimeo video. Messages from the contact form are delivered by Netlify and only used to reply to you.</p>
+<h3 style="margin-top:20px">Privacy</h3><p>With your consent, this site uses Google Analytics (Google Ireland Ltd.) to count visits anonymously: pages viewed, referrer, rough location and device type. IP addresses are shortened and nothing is used for advertising. Without consent, no analytics cookies are set. <a href="#" id="cset">Change cookie settings</a>. Fonts are hosted on this site. The Gleis//Garten page embeds a Vimeo video. Messages from the contact form are delivered by Netlify and only used to reply to you.</p>
 <p>Dufte Berlin logo, animation and brand identity © Plusminus Studio. Gleis//Garten interior photographs © Stefan Joham. German Kraft photography in part from germankraft.com. TV clips © the respective broadcasters.</p><form method="dialog" style="display:block"><button>Close</button></form></dialog>
-<script src="/app.js?{VER}" defer></script></body></html>'''
+<script src="/consent.js?{VER}" defer></script><script src="/app.js?{VER}" defer></script></body></html>'''
 
 def stats(st):
     st = [s for s in (st or []) if s.get("figure")]

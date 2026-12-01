@@ -7,7 +7,17 @@ function load(){
   if(loaded)return;loaded=true;
   W.dataLayer=W.dataLayer||[];W.gtag=function(){dataLayer.push(arguments)};
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
-  gtag('js',new Date());gtag('config',ID,{anonymize_ip:true});
+  gtag('js',new Date());
+  // remember which application link someone first arrived through, so later visits stay attributed
+  var q=new URLSearchParams(location.search),co=null;
+  try{if(q.get('utm_medium')==='application'){localStorage.setItem('fb-co',q.get('utm_source'))}co=localStorage.getItem('fb-co')}catch(e){}
+  if(co)gtag('set','user_properties',{application_company:co});
+  gtag('config',ID,{anonymize_ip:true});
+  D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+    if(h.indexOf('mailto:')===0)gtag('event','contact_email_click',{link_url:h});
+    else if(/linkedin\.com/.test(h))gtag('event','linkedin_click',{link_url:h});
+    else if(/\.pdf($|\?)/.test(h))gtag('event','case_study_pdf',{file_name:h.split('/').pop()});
+  },true);
   var s=D.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;D.head.appendChild(s);
 }
 function clearGa(){

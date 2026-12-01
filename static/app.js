@@ -58,7 +58,7 @@ $$('.lbg .x').forEach(b=>b.onclick=()=>{b.parentElement.classList.remove('on');D
 
 /* form */
 const f=D.getElementById('cf');
-if(f)f.addEventListener('submit',e=>{e.preventDefault();fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(!r.ok)throw 0;f.classList.add('ok')}).catch(()=>location.href='mailto:felixbollen@gmail.com')});
+if(f)f.addEventListener('submit',e=>{e.preventDefault();fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(r=>{if(!r.ok)throw 0;f.classList.add('ok');window.gtag&&gtag('event','generate_lead',{method:'contact_form'})}).catch(()=>location.href='mailto:felixbollen@gmail.com')});
 const ib=D.getElementById('imp'),dg=D.getElementById('impd');if(ib&&dg)ib.onclick=()=>dg.showModal();
 })();
 /* festival block + reels */

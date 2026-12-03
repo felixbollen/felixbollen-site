@@ -844,3 +844,36 @@ details.more[open] summary i::after{transform:rotate(0)}
 #cb button.y{background:#fff;color:#0b0b0b;border-color:#fff}#cb button:hover{opacity:.85}
 @keyframes cbi{from{transform:translateY(20px);opacity:0}}
 @media(max-width:560px){#cb{flex-direction:column;align-items:stretch}#cb div{justify-content:flex-end}}
+/* project fact sheet */
+.vi .fs{border:0;align-self:end}
+.fs dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.fs .role dd{font-size:clamp(26px,2.9vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.02;text-wrap:balance;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:14px;transition:background-size 1.2s var(--ease) .3s}
+.fs.in .role dd{background-size:100% 2px}
+.fs .aka{margin-top:12px;font-size:13px;color:var(--mute)}
+.fs .row{display:grid;grid-template-columns:.9fr 1.2fr 1.3fr;gap:0;margin-top:34px}
+.fs .c{padding:0 22px;border-left:1px solid var(--ln)}.fs .c:first-child{padding-left:0;border-left:0}
+.fs .c b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.fs .co,.fs .lt{display:block;font-size:12px;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.fs .lt:empty{display:none}.fs .lt::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:1px;animation:fsb 2s infinite}
+@keyframes fsb{50%{opacity:.25}}
+.tl{position:relative;height:30px;margin-top:14px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--ln)}
+.tl i{position:absolute;left:calc(var(--x)*100%);top:5px;width:1px;height:9px;background:var(--ln)}
+.tl i[data-y]::after{content:attr(data-y);position:absolute;top:13px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.tl s{position:absolute;top:6px;height:7px;left:calc(var(--a)*100%);width:calc((var(--b) - var(--a))*100%);min-width:7px;background:var(--fg);border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) .45s}
+.fs.in .tl s{transform:none}
+.tl.now s::after{content:"";position:absolute;right:-4px;top:-3px;width:13px;height:13px;border-radius:50%;background:var(--fg);box-shadow:0 0 0 0 var(--fg);animation:fsp 2.2s 1.9s infinite}
+@keyframes fsp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fg) 45%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.fs ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.fs li{border:1px solid currentColor;border-radius:99px;padding:7px 13px 7px 11px;font-size:13px;font-weight:500;line-height:1;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease),background .3s,color .3s;transition-delay:calc(.5s + var(--d)*.09s),calc(.5s + var(--d)*.09s),0s,0s}
+.fs li sup{font-size:9px;margin-right:5px;opacity:.55;vertical-align:2px}
+.fs.in li{opacity:1;transform:none}
+.fs li:hover{background:var(--fg);color:var(--bg);transition-delay:0s}
+@media(max-width:1100px){.fs .row{grid-template-columns:1fr 1fr}.fs .dis{grid-column:1/-1;padding:26px 0 0;border:0;margin-top:26px;border-top:1px solid var(--ln)}}
+@media(max-width:560px){.fs .row{grid-template-columns:1fr}.fs .c{padding:22px 0 0;border:0;margin-top:22px;border-top:1px solid var(--ln)}.fs .c:first-child{margin-top:0;padding-top:0;border:0}}
+.vi .fs div{display:block;padding:0;border:0;font-size:inherit;justify-content:initial}
+.vi .fs .row{display:grid}.vi .fs .c{padding:0 22px;border-left:1px solid var(--ln)}.vi .fs .c:first-child{padding-left:0;border-left:0}
+.vi .fs dd{text-align:left}.vi .fs .role{border-bottom:0}
+.tl i:last-of-type[data-y]::after{left:auto;right:0;transform:none}.tl i:first-of-type[data-y]::after{left:0;transform:none}
+@media(max-width:1100px){.vi .fs .dis{grid-column:1/-1;padding:26px 0 0;border:0;margin-top:26px;border-top:1px solid var(--ln)}}
+@media(max-width:560px){.vi .fs .c{padding:22px 0 0;border:0;margin-top:22px;border-top:1px solid var(--ln)}.vi .fs .c:first-child{margin-top:0;padding-top:0;border:0}}

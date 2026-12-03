@@ -88,6 +88,32 @@ FOOT = f'''<footer class="ft"><div class="r"><a href="/" aria-label="Home">{FBS}
 <p>Dufte Berlin logo, animation and brand identity © Plusminus Studio. Gleis//Garten interior photographs © Stefan Joham. German Kraft photography in part from germankraft.com. TV clips © the respective broadcasters.</p><form method="dialog" style="display:block"><button>Close</button></form></dialog>
 <script src="/consent.js?{VER}" defer></script><script src="/app.js?{VER}" defer></script></body></html>'''
 
+GEO = {"London": (51.51, -0.13, "Europe/London"), "Hounslow, London": (51.47, -0.36, "Europe/London"), "Vienna": (48.21, 16.37, "Europe/Vienna"),
+       "Berlin": (52.52, 13.40, "Europe/Berlin"), "Portland, USA": (45.52, -122.68, "America/Los_Angeles")}
+TL0, TL1 = 2016, 2027
+def factsheet(p):
+    city = p.get("city") or ""; g = GEO.get(city)
+    co = ""
+    if g:
+        la, lo, tz = g
+        co = '<span class="co">%.2f° %s · %.2f° %s</span><span class="lt" data-tz="%s"></span>' % (abs(la), "N" if la >= 0 else "S", abs(lo), "E" if lo >= 0 else "W", tz)
+    loc = '<div class="c loc"><dt>Based in</dt><dd><b>%s</b>%s</dd></div>' % (esc(city), co)
+    yrs = p.get("years") or ""
+    m = re.findall(r"\d{4}", yrs)
+    if m:
+        a = int(m[0]); now = "today" in yrs
+        b = 2026.92 if now else int(m[-1]) + 1
+        ticks = "".join('<i style="--x:%.4f"%s></i>' % ((y - TL0) / (TL1 - TL0), ' data-y="%d"' % y if y in (TL0, TL1 - 1) else "") for y in range(TL0, TL1 + 1))
+        tl = '<div class="tl%s" style="--a:%.4f;--b:%.4f" aria-hidden="true">%s<s></s></div>' % (" now" if now else "", (a - TL0) / (TL1 - TL0), (b - TL0) / (TL1 - TL0), ticks)
+        yr = '<div class="c yr"><dt>Timeline</dt><dd><b>%s</b>%s</dd></div>' % (esc(yrs.replace("today", "now")), tl)
+    else:
+        yr = '<div class="c yr"><dt>Format</dt><dd><b>%s</b></dd></div>' % esc(p.get("kind"))
+    dis = p.get("disciplines", [])
+    tags = "".join('<li style="--d:%d"><sup>%02d</sup>%s</li>' % (k, k + 1, esc(d)) for k, d in enumerate(dis))
+    aka = '<p class="aka">Also written %s</p>' % esc(", ".join(p["aka"][:4])) if p.get("aka_visible") and p.get("aka") else ""
+    return ('<dl class="fs rv"><div class="role"><dt>Role</dt><dd>%s</dd></div>%s<div class="row">%s%s'
+            '<div class="c dis"><dt>Disciplines</dt><dd><ul>%s</ul></dd></div></div></dl>') % (esc(p.get("role")), aka, loc, yr, tags)
+
 def stats(st):
     st = [s for s in (st or []) if s.get("figure")]
     return '<div class="stats">' + "".join(f'<div><b>{esc(s["figure"])}</b><span>{esc(s.get("label"))}</span></div>' for s in st) + "</div>" if st else ""
@@ -390,14 +416,14 @@ for i, p in enumerate(P):
 <div class="bd"><div><div class="in">{body}{mor}</div></div></div></div>''')
     gl_ = [x for x in p.get("gallery", []) if x.get("image")]
     did = (f'<section class="sec" id="did"><div class="sh rv"><h2>What I did</h2><span class="lbl mute">{len(secs):02d}</span></div><div class="acc">{"".join(secs)}</div></section>' if secs else "") + (f'<section class="sec pgal" id="did"><div class="sh rv"><h2>What I did</h2><span class="lbl mute">{len(gl_):02d}</span></div><p class="lede rv">{esc(p.get("gallery_text"))}</p><div class="gal5 open" data-lbg>{"".join(gfig(x) for x in gl_)}</div></section>' if gl_ else "")
-    meta = "".join(f'<div><dt>{a}</dt><dd>{esc(b)}</dd></div>' for a, b in [("Role", p.get("role")), ("Location", p.get("city")), ("Years", p.get("years") or "—"), ("Disciplines", ", ".join(p.get("disciplines", [])))] + ([("Also written", ", ".join(p["aka"][:4]))] if p.get("aka_visible") and p.get("aka") else []))
+    meta = factsheet(p)
     nav = "".join(f'<a href="/work/{w["slug"]}/"{" class=cu aria-current=page" if w is p else ""} style="--cb:{esc(w["card"])}" aria-label="{esc(w["name"])}" title="{esc(w["name"])}">{navlogo(w)}</a>' for w in P)
     cr = f'<p class="cr">{esc(p["credit"])}</p>' if p.get("credit") else ""
     page = head(p.get("seo_title") or f"{p['name']}: Felix Bollen", p.get("seo_description") or f"{p['name']}, {p.get('kind')}, {p.get('city')}. {p.get('intro')}", f"/work/{p['slug']}/", og, style, extra, ld=seo.project_ld(p, MEDIA), ogimg=f"/og/{p['slug']}.jpg", ogtype="article") + header(ov=(ht != "lottie"), lt=bool((p.get("hero") or {}).get("light"))) + f'''
 <main id="top">{hero}
 <div class="bot"><div><h1>{esc(p['name'])}</h1><div class="kd">{esc(p.get('kind'))} · {esc(p.get('city'))}{" · " + esc(p['years']) if p.get('years') else ""}</div></div><span class="lbl">{i+1:02d} / {N:02d}</span></div></section>
 {first}
-<section class="vi"><div class="rv"><p class="lead">{esc(p.get('intro'))}</p>{cr}</div><dl class="rv">{meta}</dl></section>
+<section class="vi"><div class="rv"><p class="lead">{esc(p.get('intro'))}</p>{cr}</div>{meta}</section>
 {rest}
 {did}
 <section class="vn"><div class="row">{nav}</div><div class="pn"><a href="/work/{pv['slug']}/"><small class="lbl">← Previous</small><b>{esc(pv['name'])}</b></a>

@@ -122,3 +122,5 @@ LV=function(i){var s=S[i%S.length].cloneNode(true);[].forEach.call(s.querySelect
 for(var j=0;j<s.children.length;j++){var ch=s.children[j];if(getComputedStyle(ch).position!=='absolute')break;ch.style.zIndex=-1}warm(i+1)};
 LV(c);v.classList.add('live')}).catch(function(){})}})()}
 });
+/* fact sheet local time */
+(()=>{const ls=document.querySelectorAll('.fs .lt[data-tz]');if(!ls.length)return;const t=()=>ls.forEach(l=>{try{l.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:l.dataset.tz}).format(new Date())+' local time'}catch(e){}});t();setInterval(t,30000)})();

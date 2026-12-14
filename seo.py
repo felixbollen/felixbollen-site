@@ -130,7 +130,7 @@ def project_ld(p, media=""):
             "url": url, "creator": {"@id": PID}, "author": {"@id": PID}, "about": subj,
             "keywords": ", ".join([p["name"]] + (p.get("aka") or []) + (p.get("disciplines") or []) + [p.get("kind") or "", p.get("city") or ""]),
             "image": [ab(u, media) for u, _ in imgs[:12]], "inLanguage": "en-GB"}
-    if p.get("years"): work["temporalCoverage"] = str(p["years"]).replace("–today", "/..").replace("–", "/")
+    if p.get("years"): work["temporalCoverage"] = re.sub(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* (\d{4})", lambda m: "%s-%02d" % (m.group(2), "JanFebMarAprMayJunJulAugSepOctNovDec".index(m.group(1)) // 3 + 1), str(p["years"])).replace("–today", "/..").replace("–", "/")
     if p.get("role"): work["creditText"] = f"Felix Bollen – {p['role']}"
     page = {"@type": "WebPage", "@id": url, "url": url, "name": p.get("seo_title") or p["name"], "description": p.get("seo_description") or p.get("intro"),
             "isPartOf": {"@id": WID}, "mainEntity": {"@id": url + "#work"}, "author": {"@id": PID}, "inLanguage": "en-GB",

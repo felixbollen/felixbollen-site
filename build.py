@@ -102,7 +102,8 @@ def factsheet(p):
     m = re.findall(r"\d{4}", yrs)
     if m:
         a = int(m[0]); now = "today" in yrs
-        b = 2026.92 if now else int(m[-1]) + 1
+        mo = re.search(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* \d{4}\s*$", yrs)
+        b = 2026.92 if now else (int(m[-1]) + ("JanFebMarAprMayJunJulAugSepOctNovDec".index(mo.group(1)) // 3 + 1) / 12 if mo else int(m[-1]) + 1)
         ticks = "".join('<i style="--x:%.4f"%s></i>' % ((y - TL0) / (TL1 - TL0), ' data-y="%d"' % y if y in (TL0, TL1 - 1) else "") for y in range(TL0, TL1 + 1))
         tl = '<div class="tl%s" style="--a:%.4f;--b:%.4f" aria-hidden="true">%s<s></s></div>' % (" now" if now else "", (a - TL0) / (TL1 - TL0), (b - TL0) / (TL1 - TL0), ticks)
         yr = '<div class="c yr"><dt>Timeline</dt><dd><b>%s</b>%s</dd></div>' % (esc(yrs.replace("today", "now")), tl)
@@ -113,6 +114,24 @@ def factsheet(p):
     aka = '<p class="aka">Also written %s</p>' % esc(", ".join(p["aka"][:4])) if p.get("aka_visible") and p.get("aka") else ""
     return ('<dl class="fs rv"><div class="role"><dt>Role</dt><dd>%s</dd></div>%s<div class="row">%s%s'
             '<div class="c dis"><dt>Disciplines</dt><dd><ul>%s</ul></dd></div></div></dl>') % (esc(p.get("role")), aka, loc, yr, tags)
+
+def brewstats(b):
+    L, malt, hops, rec, y0, y1 = b["litres"], b["malt_kg"], b["hops_kg"], b["recipes"], b["years_from"], b["years_to"]
+    pints = L / 0.568
+    dots = "".join('<i style="--i:%d"></i>' % k for k in range(rec))
+    yrs = "".join('<li style="--i:%d"><span>%s</span></li>' % (k, "’%02d" % (y % 100)) for k, y in enumerate(range(y0, y1 + 1)))
+    hw = hops / malt * 100
+    return f"""<section class="blk gks" data-gks><span class="lbl">In numbers</span><h2 class="big rv">{br(b.get("heading"))}</h2>
+<div class="gkg">
+<div class="gkc beer"><div class="glass" aria-hidden="true"><svg viewBox="0 0 120 200"><defs><clipPath id="gkgl"><path d="M14 8h92l-10 184H24z"/></clipPath></defs><g clip-path="url(#gkgl)"><rect class="liq" x="0" y="0" width="120" height="200"/><rect class="foam" x="0" y="0" width="120" height="22"/></g><path d="M14 8h92l-10 184H24z" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+<div><b class="num" data-to="{L/1e6}" data-dec="1" data-suf="m">0</b><span class="u">litres of beer brewed</span><span class="sm">≈ {pints/1e6:.1f} million pints</span></div></div>
+<div class="gkc ing"><span class="u">Ingredients</span>
+<div class="bar"><div class="bl"><b class="num" data-to="{malt}" data-sep="1">0</b> kg malt</div><div class="tr"><s style="--w:100%"></s></div></div>
+<div class="bar"><div class="bl"><b class="num" data-to="{hops}" data-sep="1">0</b> kg hops</div><div class="tr"><s style="--w:{hw:.2f}%"></s></div></div>
+<span class="sm">Roughly {malt/hops:.0f} kg of malt for every kilo of hops.</span></div>
+<div class="gkc rec"><div class="top"><b class="num" data-to="{rec}">0</b><span class="u">recipes</span></div><div class="dots" aria-hidden="true">{dots}</div></div>
+<div class="gkc yrs"><div class="top"><b class="num" data-to="{y1 - y0}">0</b><span class="u">years and going</span></div><ol aria-hidden="true">{yrs}</ol></div>
+</div></section>"""
 
 def stats(st):
     st = [s for s in (st or []) if s.get("figure")]
@@ -345,6 +364,9 @@ for i, p in enumerate(P):
 <div><span class="lbl">Beer labels</span><h2 class="big rv">{lh}</h2><p class="lede">{esc(p.get("labels_text"))}</p>
 <button class="btn" type="button" data-open="labgrid">See all labels →</button></div></div></section>
 <div class="lbg" id="labgrid" data-lbg><button class="x" aria-label="Close">✕</button><span class="lbl">{esc(p["name"])}</span><h2 style="font-size:clamp(34px,5vw,80px);font-weight:900;text-transform:uppercase;letter-spacing:-.05em;line-height:.9;margin-top:10px">All beer labels</h2><div class="g">{grid}</div></div>'''
+    bs = p.get("brew_stats")
+    if bs:
+        rest += brewstats(bs)
     # sections
     secs = []
     for n, s in enumerate(p.get("sections", [])):

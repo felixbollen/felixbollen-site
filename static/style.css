@@ -877,3 +877,33 @@ details.more[open] summary i::after{transform:rotate(0)}
 .tl i:last-of-type[data-y]::after{left:auto;right:0;transform:none}.tl i:first-of-type[data-y]::after{left:0;transform:none}
 @media(max-width:1100px){.vi .fs .dis{grid-column:1/-1;padding:26px 0 0;border:0;margin-top:26px;border-top:1px solid var(--ln)}}
 @media(max-width:560px){.vi .fs .c{padding:22px 0 0;border:0;margin-top:22px;border-top:1px solid var(--ln)}.vi .fs .c:first-child{margin-top:0;padding-top:0;border:0}}
+/* German Kraft brewing stats */
+.gks .gkg{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:40px}
+.gkc{border:1.5px solid currentColor;border-radius:22px;padding:26px 28px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.gkc .num{display:block;font-size:clamp(46px,5.4vw,96px);font-weight:900;letter-spacing:-.045em;line-height:.9;font-variant-numeric:tabular-nums}
+.gkc .u{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.gkc .sm{font-size:14px;opacity:.75;margin-top:auto}
+.gkc.beer{grid-row:1/3;flex-direction:row;align-items:flex-end;gap:26px}
+.gkc.beer>div:last-child{display:flex;flex-direction:column;gap:10px;padding-bottom:6px}
+.glass{width:clamp(110px,11vw,170px);flex-shrink:0}.glass svg{width:100%;display:block}
+.glass .liq{fill:currentColor;opacity:.9;transform:translateY(100%);transition:transform 2.4s cubic-bezier(.3,.7,.2,1) .2s}
+.glass .foam{fill:var(--bg);stroke:currentColor;stroke-width:2;transform:translateY(200px);transition:transform 2.4s cubic-bezier(.3,.7,.2,1) .2s}
+.gks.in .glass .liq{transform:translateY(16%)}.gks.in .glass .foam{transform:translateY(14px)}
+.gkc.ing{grid-column:2/4}
+.gkc.ing .bar{display:grid;grid-template-columns:minmax(220px,.9fr) 2fr;align-items:center;gap:20px}
+.gkc.ing .bl{font-size:15px;font-weight:500}.gkc.ing .bl .num{display:inline;font-size:clamp(28px,2.8vw,46px)}
+.gkc.ing .tr{height:18px;border-radius:9px;border:1.5px solid currentColor;overflow:hidden}
+.gkc.ing .tr s{display:block;height:100%;width:var(--w);min-width:5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 2s var(--ease) .5s}
+.gks.in .gkc.ing .tr s{transform:none}
+.gkc .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dots{display:grid;grid-template-columns:repeat(26,1fr);gap:4px;margin-top:auto}
+.dots i{aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.12;transition:opacity .25s,transform .25s;transition-delay:calc(var(--i)*12ms + .3s)}
+.gks.in .dots i{opacity:1}
+.yrs ol{list-style:none;margin:auto 0 0;padding:0;display:flex;gap:4px}
+.yrs li{flex:1;display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600}
+.yrs li::before{content:"";height:34px;border-radius:6px;background:currentColor;transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);transition-delay:calc(var(--i)*.12s + .4s)}
+.gks.in .yrs li::before{transform:none}
+.yrs li:last-child::before{animation:gkp 1.6s 2s infinite}
+@keyframes gkp{50%{opacity:.35}}
+@media(max-width:980px){.gks .gkg{grid-template-columns:1fr 1fr}.gkc.beer{grid-row:auto;grid-column:1/-1}.gkc.ing{grid-column:1/-1}.gkc.ing .bar{grid-template-columns:1fr;gap:8px}}
+@media(max-width:600px){.gks .gkg{grid-template-columns:1fr}.dots{grid-template-columns:repeat(20,1fr)}.yrs li span{font-size:9px}}

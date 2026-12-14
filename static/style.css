@@ -961,3 +961,23 @@ text-shadow:0 1px 0 rgba(255,255,255,.7)}
  repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,rgba(255,255,255,0) 1px 4.7px),
  radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 55%),
  linear-gradient(180deg,#eef0f3 0%,#d6d9de 45%,#bfc3c9 55%,#d3d6db 75%,#e8eaed 100%)}
+.glass .liq{opacity:.22;transform:translateY(240px);transition:transform 2.4s cubic-bezier(.3,.7,.2,1) .2s}
+.glass .foam,.glass .dome{opacity:0;transition:opacity .6s 1.9s}
+.gks.in .glass .liq{transform:none}.gks.in .glass .foam,.gks.in .glass .dome{opacity:1}
+.glass .head{display:none}
+.cars{display:flex;gap:10px;flex-wrap:wrap}
+.cars .car{width:clamp(70px,7vw,104px);aspect-ratio:120/52;opacity:0;transform:translateX(-12px);transition:opacity .4s,transform .6s var(--ease);transition-delay:calc(var(--i)*.15s + .6s)}
+.gks.in .cars .car{opacity:1;transform:none}
+.cars .co{fill:none;stroke:currentColor;stroke-width:1.6}
+.cars .cf{fill:currentColor;clip-path:inset(0 calc(100% - var(--f)) 0 0)}
+.cars .car .win,.cars .car .hub{fill:var(--bg)}
+.cars .co .win,.cars .co .hub{fill:none}
+.gkc.beer .glass{width:min(72%,300px)}
+/* v2: closer to the 3D monogram: cooler, deeper silver, dark machined edge, bright bevel */
+.dsc .dd li{color:#15171a;border:1px solid #4a4e55;padding:6px 13px;
+background:
+ repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 .6px,rgba(0,0,0,0) .6px 1.7px,rgba(0,0,0,.05) 1.7px 2.2px,rgba(255,255,255,0) 2.2px 3.3px),
+ linear-gradient(180deg,#eef0f3 0%,#d3d6db 22%,#b2b6bd 48%,#9a9fa7 62%,#b9bdc4 82%,#dfe2e6 100%);
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 2px 1px -1px #fff,inset 0 -2px 3px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.6),0 2px 5px rgba(0,0,0,.18);
+text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.dsc .dd li::after{background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.85) 48%,transparent 60%)}

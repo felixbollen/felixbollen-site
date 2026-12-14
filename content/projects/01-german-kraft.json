@@ -292,28 +292,6 @@
       "stats": []
     },
     {
-      "type": "Marketing",
-      "text": "Social-first campaigns, events and content that filled a 3,500-capacity beer garden, on a paid-social budget of under £500 a month. This is where I learned the most valuable lesson in marketing: if you have a good product, it will sell.",
-      "stats": [
-        {
-          "figure": "50,000 L",
-          "label": "tank capacity"
-        },
-        {
-          "figure": "3,500",
-          "label": "capacity beer garden"
-        },
-        {
-          "figure": "2 million+",
-          "label": "litres of beer produced"
-        }
-      ],
-      "videos": [],
-      "images": [],
-      "deck": [],
-      "instagram": "germankraftbeer"
-    },
-    {
       "type": "P.R.",
       "text": "Germans brewing lager in post-Brexit London made a story that travelled, from German national TV to The Times.",
       "stats": [
@@ -400,6 +378,28 @@
         "cta_kicker": "Then. Now:",
         "cta": "Swipe to step inside in 360°"
       }
+    },
+    {
+      "type": "Marketing",
+      "text": "Social-first campaigns, events and content that filled a 3,500-capacity beer garden, on a paid-social budget of under £500 a month. This is where I learned the most valuable lesson in marketing: if you have a good product, it will sell.",
+      "stats": [
+        {
+          "figure": "50,000 L",
+          "label": "tank capacity"
+        },
+        {
+          "figure": "3,500",
+          "label": "capacity beer garden"
+        },
+        {
+          "figure": "2 million+",
+          "label": "litres of beer produced"
+        }
+      ],
+      "videos": [],
+      "images": [],
+      "deck": [],
+      "instagram": "germankraftbeer"
     },
     {
       "type": "Photography & videography",

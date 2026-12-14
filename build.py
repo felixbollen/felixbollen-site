@@ -456,6 +456,9 @@ for i, p in enumerate(P):
     gl_ = [x for x in p.get("gallery", []) if x.get("image")]
     did = (f'<section class="sec" id="did"><div class="sh rv"><h2>What I did</h2><span class="lbl mute">{len(secs):02d}</span></div><div class="acc">{"".join(secs)}</div></section>' if secs else "") + (f'<section class="sec pgal" id="did"><div class="sh rv"><h2>What I did</h2><span class="lbl mute">{len(gl_):02d}</span></div><p class="lede rv">{esc(p.get("gallery_text"))}</p><div class="gal5 open" data-lbg>{"".join(gfig(x) for x in gl_)}</div></section>' if gl_ else "")
     meta = factsheet(p)
+    walk = (f'<section class="walk" aria-label="Scroll-driven 3D walk-through of the Dufte ground floor"><div class="wh rv"><span class="lbl">Walk-through · Ground floor</span><p class="lede">From the floor plan, in through the front door, past the kitchens and bars and out into the beer garden. Keep scrolling.</p></div>'
+            f'<div data-dufte-floorplan data-height="500vh" data-color="{esc(p.get("text_colour") or "#ffffff")}" data-bg="{esc(p.get("background") or "#3479e1")}" data-auto="off"></div></section>'
+            '<script>(function(){var w=document.querySelector("[data-dufte-floorplan]");if(!w)return;var go=function(){var s=document.createElement("script");s.src="/a/dufte-walk/data.js";s.onload=function(){var m=document.createElement("script");m.type="module";m.src="/a/dufte-walk/walk.js";document.body.appendChild(m)};document.body.appendChild(s)};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:"1200px"});io.observe(w)})();</script>') if p.get("walkthrough") else ""
     nav = "".join(f'<a href="/work/{w["slug"]}/"{" class=cu aria-current=page" if w is p else ""} style="--cb:{esc(w["card"])}" aria-label="{esc(w["name"])}" title="{esc(w["name"])}">{navlogo(w)}</a>' for w in P)
     cr = f'<p class="cr">{esc(p["credit"])}</p>' if p.get("credit") else ""
     page = head(p.get("seo_title") or f"{p['name']}: Felix Bollen", p.get("seo_description") or f"{p['name']}, {p.get('kind')}, {p.get('city')}. {p.get('intro')}", f"/work/{p['slug']}/", og, style, extra, ld=seo.project_ld(p, MEDIA), ogimg=f"/og/{p['slug']}.jpg", ogtype="article") + header(ov=(ht != "lottie"), lt=bool((p.get("hero") or {}).get("light"))) + f'''
@@ -464,6 +467,7 @@ for i, p in enumerate(P):
 {first}
 <section class="vi"><div class="rv"><p class="lead">{esc(p.get('intro'))}</p>{cr}</div>{meta}</section>
 {rest}
+{walk}
 {did}
 <section class="vn"><div class="row">{nav}</div><div class="pn"><a href="/work/{pv['slug']}/"><small class="lbl">← Previous</small><b>{esc(pv['name'])}</b></a>
 <a href="/work/{nx['slug']}/" style="text-align:right"><small class="lbl">Next →</small><b>{esc(nx['name'])}</b></a></div></section></main>''' + FOOT

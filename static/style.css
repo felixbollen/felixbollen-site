@@ -937,3 +937,7 @@ details.more[open] summary i::after{transform:rotate(0)}
 .herd.one{width:calc((100% - 80px)/17*2.4)}
 .herd.one .eo .eb,.herd.one .eo .ear{stroke-width:1.2}
 @media(max-width:600px){.herd.one{width:22%}}
+/* Dufte 3D walk-through */
+.walk{position:relative}
+.walk .wh{padding:clamp(60px,8vw,120px) var(--pad,6vw) 20px;max-width:900px}
+.walk .wh .lede{margin-top:14px}

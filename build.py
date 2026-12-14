@@ -115,20 +115,37 @@ def factsheet(p):
     return ('<dl class="fs rv"><div class="role"><dt>Role</dt><dd>%s</dd></div>%s<div class="row">%s%s'
             '<div class="c dis"><dt>Disciplines</dt><dd><ul>%s</ul></dd></div></div></dl>') % (esc(p.get("role")), aka, loc, yr, tags)
 
+GKGLASS = """<svg viewBox="0 0 170 250" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<defs><clipPath id="gkin"><rect x="25" y="30" width="96" height="184" rx="6"/></clipPath></defs>
+<g clip-path="url(#gkin)"><rect class="liq" x="20" y="20" width="110" height="200" fill="currentColor" stroke="none"/>
+<g class="bub" stroke="none" fill="currentColor"><circle cx="52" cy="190" r="1.6"/><circle cx="88" cy="170" r="1.3"/><circle cx="70" cy="150" r="1.8"/><circle cx="100" cy="120" r="1.2"/><circle cx="45" cy="110" r="1.4"/><circle cx="80" cy="200" r="1.2"/></g></g>
+<path class="head" d="M22 44c-6-10-2-24 10-25 2-9 16-12 22-5 7-8 22-7 26 2 8-6 22-2 22 8 12-1 20 10 14 20v8c-3 5-6 2-6 10 0 6-6 6-6 0v-8c-6 2-12 2-16 0-4 5-10 4-12-1-5 4-12 3-15-1-3 6-10 6-12 0v12c0 6-7 6-7 0z" fill="var(--bg)"/>
+<path d="M21 30v182c0 10 4 16 14 16h76c10 0 14-6 14-16V30"/>
+<path d="M21 212h104M27 222h92" stroke-width="2"/>
+<path d="M125 60c22-2 34 6 34 26v60c0 18-12 26-34 26"/><path d="M125 72c15-1 23 5 23 18v52c0 13-8 19-23 19"/>
+<rect x="31" y="82" width="60" height="40" rx="2" stroke-width="2.4"/>
+<text x="61" y="98" text-anchor="middle" stroke="none" fill="currentColor" font-size="12.5" font-weight="900" font-family="Hanken Grotesk,sans-serif" letter-spacing="-.3">GERMAN</text>
+<text x="61" y="117" text-anchor="middle" stroke="none" fill="currentColor" font-size="18" font-weight="900" font-family="Hanken Grotesk,sans-serif" letter-spacing="-.5">KRAFT</text>
+<text x="33" y="140" stroke="none" fill="currentColor" font-size="10" font-weight="600" font-family="Hanken Grotesk,sans-serif">Bier.</text>
+<circle cx="40" cy="196" r="9" stroke-width="1.6"/><text x="40" y="199.5" text-anchor="middle" stroke="none" fill="currentColor" font-size="8" font-weight="800" font-family="Hanken Grotesk,sans-serif">MM</text>
+</svg>"""
+
 def brewstats(b):
     L, malt, hops, rec, y0, y1 = b["litres"], b["malt_kg"], b["hops_kg"], b["recipes"], b["years_from"], b["years_to"]
     pints = L / 0.568
     dots = "".join('<i style="--i:%d"></i>' % k for k in range(rec))
     yrs = "".join('<li style="--i:%d"><span>%s</span></li>' % (k, "’%02d" % (y % 100)) for k, y in enumerate(range(y0, y1 + 1)))
-    hw = hops / malt * 100
+    HERD = "".join('<svg style="--i:%d"><use href="#eleph"/></svg>' % k for k in range(round(malt / 6000)))
+    GLASS = GKGLASS
     return f"""<section class="blk gks" data-gks><span class="lbl">In numbers</span><h2 class="big rv">{br(b.get("heading"))}</h2>
 <div class="gkg">
-<div class="gkc beer"><div class="glass" aria-hidden="true"><svg viewBox="0 0 120 200"><defs><clipPath id="gkgl"><path d="M14 8h92l-10 184H24z"/></clipPath></defs><g clip-path="url(#gkgl)"><rect class="liq" x="0" y="0" width="120" height="200"/><rect class="foam" x="0" y="0" width="120" height="22"/></g><path d="M14 8h92l-10 184H24z" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+<div class="gkc beer"><div class="glass" aria-hidden="true">{GLASS}</div>
 <div><b class="num" data-to="{L/1e6}" data-dec="1" data-suf="m">0</b><span class="u">litres of beer brewed</span><span class="sm">≈ {pints/1e6:.1f} million pints</span></div></div>
-<div class="gkc ing"><span class="u">Ingredients</span>
-<div class="bar"><div class="bl"><b class="num" data-to="{malt}" data-sep="1">0</b> kg malt</div><div class="tr"><s style="--w:100%"></s></div></div>
-<div class="bar"><div class="bl"><b class="num" data-to="{hops}" data-sep="1">0</b> kg hops</div><div class="tr"><s style="--w:{hw:.2f}%"></s></div></div>
-<span class="sm">Roughly {malt/hops:.0f} kg of malt for every kilo of hops.</span></div>
+<div class="gkc ing"><svg width="0" height="0" style="position:absolute"><defs><symbol id="eleph" viewBox="0 0 100 72"><g class="eb"><ellipse cx="62" cy="35" rx="29" ry="20"/><circle cx="30" cy="27" r="14"/><path d="M18 30c-3 8-4 18-3 26 0 4-2 6-5 6-2 0-3 2-1 3 5 1 11-2 12-8 1-7 1-15 4-21z"/><path d="M38 44h11l1 24h-11zM53 47h9l1 21h-10zM74 47h9l1 21h-10zM84 42h7l1 26h-9z"/><path d="M90 30c3 3 5 8 5 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><path class="ear" d="M33 16c9-3 17 3 17 13s-6 15-13 14c-5-1-6-6-6-11"/><circle class="eye" cx="25" cy="24" r="1.6"/><path class="tusk" d="M22 36c-3 2-6 2-8 1"/></symbol></defs></svg>
+<span class="u">Ingredients · measured in elephants</span>
+<div class="ele"><div class="eh"><b class="num" data-to="{malt}" data-sep="1">0</b><span>kg of malt ≈ <b>{malt/6000:.0f}</b> elephants</span></div><div class="herd">{HERD}</div></div>
+<div class="ele hop"><div class="eh"><b class="num" data-to="{hops}" data-sep="1">0</b><span>kg of hops ≈ <b>{hops/6000:.1f}</b> of an elephant</span></div><div class="herd one"><svg class="eo"><use href="#eleph"/></svg><svg class="ef" style="--f:{hops/6000*100:.1f}%"><use href="#eleph"/></svg></div></div>
+<span class="sm">One adult elephant weighs around 6 tonnes.</span></div>
 <div class="gkc rec"><div class="top"><b class="num" data-to="{rec}">0</b><span class="u">recipes</span></div><div class="dots" aria-hidden="true">{dots}</div></div>
 <div class="gkc yrs"><div class="top"><b class="num" data-to="{y1 - y0}">0</b><span class="u">years and going</span></div><ol aria-hidden="true">{yrs}</ol></div>
 </div></section>"""

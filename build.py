@@ -467,14 +467,14 @@ for i, p in enumerate(P):
             f'<div data-dufte-floorplan data-height="500vh" data-color="{esc(p.get("text_colour") or "#ffffff")}" data-bg="{esc(p.get("background") or "#3479e1")}" data-auto="off"></div></section>'
             '<script>(function(){var w=document.querySelector("[data-dufte-floorplan]");if(!w)return;var go=function(){var s=document.createElement("script");s.src="/a/dufte-walk/data.js";s.onload=function(){var m=document.createElement("script");m.type="module";m.src="/a/dufte-walk/walk.js";m.onload=note;document.body.appendChild(m)};var note=function(){var st=w.firstElementChild;if(!st||st.tagName!=="DIV")return setTimeout(note,200);var n=document.createElement("span");n.className="wnote";n.textContent="Animation by me";st.appendChild(n);var u=function(){var r=w.getBoundingClientRect(),h=w.offsetHeight-innerHeight,p=h>0?-r.top/h:0;n.classList.toggle("on",p>.93)};addEventListener("scroll",u,{passive:true});u()};document.body.appendChild(s)};if(!("IntersectionObserver" in window))return go();var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:"1200px"});io.observe(w)})();</script>') if p.get("walkthrough") else ""
     nav = "".join(f'<a href="/work/{w["slug"]}/"{" class=cu aria-current=page" if w is p else ""} style="--cb:{esc(w["card"])}" aria-label="{esc(w["name"])}" title="{esc(w["name"])}">{navlogo(w)}</a>' for w in P)
-    cr = f'<p class="cr">{esc(p["credit"])}</p>' if p.get("credit") else ""
+    cr = '<p class="cr">' + esc(p["credit"]).replace("\n", "<br>") + '</p>' if p.get("credit") else ""
     cl = p.get("credit_logo")
     if cl:
         _svg = re.sub(r'<svg ', '<svg aria-hidden="true" ', open(os.path.join(ST, cl["svg"].lstrip("/")), encoding="utf-8").read().strip(), 1)
         _wm = ""
         if cl.get("wordmark"):
             _wm = re.sub(r'<svg ', '<svg class="wm" role="img" aria-label="%s" ' % esc(cl["label"]), open(os.path.join(ST, cl["wordmark"].lstrip("/")), encoding="utf-8").read().strip(), 1)
-        cr += f'<a class="crl" href="{esc(cl["href"])}" target="_blank" rel="noopener" aria-label="{esc(cl["label"])} website">{_svg}{_wm or "<span>" + esc(cl["label"]) + "</span>"}<i>↗</i></a>'
+        cr += f'<a class="crl" href="{esc(cl["href"])}" target="_blank" rel="noopener" aria-label="{esc(cl["label"])} website">{_wm or _svg + "<span>" + esc(cl["label"]) + "</span>"}<i>↗</i></a>'
 
     page = head(p.get("seo_title") or f"{p['name']}: Felix Bollen", p.get("seo_description") or f"{p['name']}, {p.get('kind')}, {p.get('city')}. {p.get('intro')}", f"/work/{p['slug']}/", og, style, extra, ld=seo.project_ld(p, MEDIA), ogimg=f"/og/{p['slug']}.jpg", ogtype="article") + header(ov=(ht != "lottie"), lt=bool((p.get("hero") or {}).get("light"))) + f'''
 <main id="top">{hero}

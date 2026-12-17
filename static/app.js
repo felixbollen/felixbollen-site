@@ -129,3 +129,7 @@ LV(c);v.classList.add('live')}).catch(function(){})}})()}
 const fmt=(v,e)=>{const d=+(e.dataset.dec||0);let s=d?v.toFixed(d):Math.round(v).toString();if(e.dataset.sep)s=(+s).toLocaleString('en-GB');return s+(e.dataset.suf||'')};
 const run=sec=>{sec.classList.add('in');sec.querySelectorAll('.num[data-to]').forEach(e=>{const to=+e.dataset.to;if(RM){e.textContent=fmt(to,e);return}const t0=performance.now(),D=2200;const f=t=>{const k=Math.min(1,(t-t0)/D),q=1-Math.pow(1-k,3);e.textContent=fmt(to*q,e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){run(x.target);io.unobserve(x.target)}}),{threshold:.25});S.forEach(s=>io.observe(s))})();
+/* delegated handlers (no inline JS, CSP-safe) */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-lbn],[data-lbf],[data-pano]');if(!t)return;
+if(t.hasAttribute('data-pano')){window.openPano&&openPano(+t.dataset.pano);return}
+const a=t.hasAttribute('data-lbf')?t.parentNode.querySelector('a[data-lb]'):t.closest('section').querySelectorAll('a[data-lb]')[+t.dataset.lbn];a&&a.click()});

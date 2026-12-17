@@ -375,7 +375,7 @@ for i, p in enumerate(P):
     # TV clips
     tv = p.get("tv", [])
     if tv:
-        nw = "".join(f'<button type="button" onclick="this.closest(\'section\').querySelectorAll(\'a[data-lb]\')[{j}].click()"><img src="{esc(t.get("poster"))}" alt="{esc(t.get("channel"))}" loading="lazy"><span class="pl">▶</span><span class="cap"><b>{esc(t.get("channel"))}</b>{esc(t.get("title"))}</span></button>' for j, t in enumerate(tv))
+        nw = "".join(f'<button type="button" data-lbn="{j}"><img src="{esc(t.get("poster"))}" alt="{esc(t.get("channel"))}" loading="lazy"><span class="pl">▶</span><span class="cap"><b>{esc(t.get("channel"))}</b>{esc(t.get("title"))}</span></button>' for j, t in enumerate(tv))
         hid = "".join(tvlink(t) for t in tv)
         rest += f'<section class="blk" data-lbg><span class="lbl">On TV</span><h2 class="big rv">{br(p.get("tv_heading"))}</h2><div class="news rv">{nw}</div>{hid}</section>'
     # labels
@@ -438,13 +438,13 @@ for i, p in enumerate(P):
 
         pres = [x for x in s.get("pres", []) if x.get("image")]
         if pres:
-            lk += '<div class="prs" data-lbg><button type="button" class="prb" onclick="this.parentNode.querySelector(\'a[data-lb]\').click()"><img src="%s" alt="" loading="lazy"><span><small class="lbl">Presentation · %d slides</small><b>%s</b><i>View slides →</i></span></button>%s%s</div>' % (esc(pres[0]["image"]), len(pres), esc(s.get("pres_title") or "Presentation"), "".join('<a hidden href="%s" data-lb data-cap="%s · %d / %d"></a>' % (esc(x["image"]), esc(s.get("pres_title") or ""), j + 1, len(pres)) for j, x in enumerate(pres)), ('<a class="prp lbl" href="%s" target="_blank" rel="noopener">Download PDF ↓</a>' % esc(s["pres_pdf"])) if s.get("pres_pdf") else "")
+            lk += '<div class="prs" data-lbg><button type="button" class="prb" data-lbf"><img src="%s" alt="" loading="lazy"><span><small class="lbl">Presentation · %d slides</small><b>%s</b><i>View slides →</i></span></button>%s%s</div>' % (esc(pres[0]["image"]), len(pres), esc(s.get("pres_title") or "Presentation"), "".join('<a hidden href="%s" data-lb data-cap="%s · %d / %d"></a>' % (esc(x["image"]), esc(s.get("pres_title") or ""), j + 1, len(pres)) for j, x in enumerate(pres)), ('<a class="prp lbl" href="%s" target="_blank" rel="noopener">Download PDF ↓</a>' % esc(s["pres_pdf"])) if s.get("pres_pdf") else "")
         for dk_ in [x for x in s.get("decks", []) if x.get("slides")]:
             sl = [x for x in dk_["slides"] if x.get("image")]
-            lk += '<div class="prs" data-lbg><button type="button" class="prb" onclick="this.parentNode.querySelector(\'a[data-lb]\').click()"><img src="%s" alt="" loading="lazy"><span><small class="lbl">%s · %d slides</small><b>%s</b><i>View slides →</i></span></button>%s</div>' % (esc(sl[0]["image"]), esc(dk_.get("kicker") or "Presentation"), len(sl), esc(dk_.get("title")), "".join('<a hidden href="%s" data-lb data-cap="%s · %d / %d"></a>' % (esc(x["image"]), esc(dk_.get("title")), j + 1, len(sl)) for j, x in enumerate(sl)))
+            lk += '<div class="prs" data-lbg><button type="button" class="prb" data-lbf"><img src="%s" alt="" loading="lazy"><span><small class="lbl">%s · %d slides</small><b>%s</b><i>View slides →</i></span></button>%s</div>' % (esc(sl[0]["image"]), esc(dk_.get("kicker") or "Presentation"), len(sl), esc(dk_.get("title")), "".join('<a hidden href="%s" data-lb data-cap="%s · %d / %d"></a>' % (esc(x["image"]), esc(dk_.get("title")), j + 1, len(sl)) for j, x in enumerate(sl)))
         bf = s.get("before") or {}
         if bf.get("image") and pano:
-            cards = "".join('<button type="button" class="b4p" onclick="window.openPano&&openPano(%d)"><img data-src="%s" alt=""><span>%s</span><em>360°</em></button>' % (j, esc(x.get("thumb") or x["image"]), esc(x.get("caption"))) for j, x in enumerate(pano))
+            cards = "".join('<button type="button" class="b4p" data-pano="%d"><img data-src="%s" alt=""><span>%s</span><em>360°</em></button>' % (j, esc(x.get("thumb") or x["image"]), esc(x.get("caption"))) for j, x in enumerate(pano))
             body = body.replace('<p class="lede">', '<div class="b4"><div class="b4m"><figure class="old"><div><img data-src="%s" alt=""></div><figcaption>%s</figcaption></figure><p><span class="lbl">%s</span><b>%s</b><i>→</i></p></div><div class="rr"><figure class="old"><div><img data-src="%s" alt="%s"></div><figcaption>%s</figcaption></figure><div class="b4c"><span class="lbl">%s</span><b>%s</b><i>→</i></div>%s</div></div><p class="lede">' % (esc(bf["image"]), esc(bf.get("caption")), esc(bf.get("cta_kicker") or "Then"), esc(bf.get("cta") or "Swipe to step inside"), esc(bf["image"]), esc(bf.get("caption")), esc(bf.get("caption")), esc(bf.get("cta_kicker") or "Then"), esc(bf.get("cta") or "Swipe to step inside"), cards), 1)
             lk = lk.replace('<p class="sl"><a class="btn" href="#" data-pano-open>Open the 360° tour ↗</a></p>', '')
         body += lk
@@ -585,3 +585,24 @@ if MEDIA:
         t = open(f, encoding="utf-8").read(); t2 = rx.sub(lambda m: m.group(1) + MEDIA + "/" + m.group(2), t)
         if t2 != t: open(f, "w", encoding="utf-8").write(t2)
 print("built", N, "projects")
+
+# --- Content-Security-Policy: allow only our own scripts (inline ones by hash) ---
+import hashlib, base64
+_hashes, _routes = set(), {"/", "/index.html"}
+for _f in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
+    _rel = os.path.relpath(_f, OUT).replace(os.sep, "/")
+    _top = _rel.split("/")[0]
+    if _top in ("admin", "a", "v"):
+        continue
+    if "/" in _rel:
+        _routes.add("/%s/*" % _top)
+    else:
+        _routes.add("/" + _rel)
+    for _m in re.finditer(r'<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)</script>', open(_f, encoding="utf-8").read()):
+        if re.search(r'type="application/(ld\+)?json"', _m.group(1)):
+            continue
+        _hashes.add("'sha256-%s'" % base64.b64encode(hashlib.sha256(_m.group(2).encode("utf-8")).digest()).decode())
+_csp = "script-src 'self' https://www.googletagmanager.com %s; object-src 'none'; base-uri 'self'" % " ".join(sorted(_hashes))
+with open(os.path.join(OUT, "_headers"), "a", encoding="utf-8") as _h:
+    for _r in sorted(_routes):
+        _h.write("%s\n  Content-Security-Policy: %s\n" % (_r, _csp))

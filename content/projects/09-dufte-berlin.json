@@ -479,5 +479,10 @@
     "Dufte Kant-Garagen",
     "Dufte Kraft"
   ],
-  "walkthrough": true
+  "walkthrough": true,
+  "credit_logo": {
+    "svg": "/l/plusminus.svg",
+    "href": "https://plusminus.studio/",
+    "label": "Plusminus Studio"
+  }
 }

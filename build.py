@@ -602,7 +602,11 @@ for _f in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
         if re.search(r'type="application/(ld\+)?json"', _m.group(1)):
             continue
         _hashes.add("'sha256-%s'" % base64.b64encode(hashlib.sha256(_m.group(2).encode("utf-8")).digest()).decode())
-_csp = "script-src 'self' https://www.googletagmanager.com %s; object-src 'none'; base-uri 'self'" % " ".join(sorted(_hashes))
+# Name our own script files explicitly instead of 'self', so nothing else served from this domain
+# (e.g. a platform-injected /.netlify/scripts/* widget) is allowed to run.
+_own = " ".join("https://%s%s" % (_d, _p) for _d in ("felixbollen.com", "www.felixbollen.com")
+                for _p in ["/js/", "/a/"] + ["/" + os.path.basename(_j) for _j in glob.glob(os.path.join(OUT, "*.js"))])
+_csp = "script-src %s https://www.googletagmanager.com %s; object-src 'none'; base-uri 'self'" % (_own, " ".join(sorted(_hashes)))
 with open(os.path.join(OUT, "_headers"), "a", encoding="utf-8") as _h:
     for _r in sorted(_routes):
         _h.write("%s\n  Content-Security-Policy: %s\n" % (_r, _csp))

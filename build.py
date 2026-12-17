@@ -471,7 +471,10 @@ for i, p in enumerate(P):
     cl = p.get("credit_logo")
     if cl:
         _svg = re.sub(r'<svg ', '<svg aria-hidden="true" ', open(os.path.join(ST, cl["svg"].lstrip("/")), encoding="utf-8").read().strip(), 1)
-        cr += f'<a class="crl" href="{esc(cl["href"])}" target="_blank" rel="noopener">{_svg}<span>{esc(cl["label"])}</span><i>↗</i></a>'
+        _wm = ""
+        if cl.get("wordmark"):
+            _wm = re.sub(r'<svg ', '<svg class="wm" role="img" aria-label="%s" ' % esc(cl["label"]), open(os.path.join(ST, cl["wordmark"].lstrip("/")), encoding="utf-8").read().strip(), 1)
+        cr += f'<a class="crl" href="{esc(cl["href"])}" target="_blank" rel="noopener" aria-label="{esc(cl["label"])} website">{_svg}{_wm or "<span>" + esc(cl["label"]) + "</span>"}<i>↗</i></a>'
 
     page = head(p.get("seo_title") or f"{p['name']}: Felix Bollen", p.get("seo_description") or f"{p['name']}, {p.get('kind')}, {p.get('city')}. {p.get('intro')}", f"/work/{p['slug']}/", og, style, extra, ld=seo.project_ld(p, MEDIA), ogimg=f"/og/{p['slug']}.jpg", ogtype="article") + header(ov=(ht != "lottie"), lt=bool((p.get("hero") or {}).get("light"))) + f'''
 <main id="top">{hero}

@@ -11,7 +11,7 @@
     "Partnerships"
   ],
   "intro": "A 1,000 m² culinary house of culture on the ground floor of the Kant-Garagenpalast, Charlottenburg: Europe's oldest surviving high-rise garage, built in 1930 in the Neue Sachlichkeit style and listed for its double-helix ramp. Four kitchens, a bakery and café, two bars, a gallery and a 300 m² south-facing beer garden under one roof, with a Berlin club-grade LED ceiling and eight audio zones, right on the S-Bahn tracks. Opened May 2026.",
-  "credit": "Logo and brand identity by Plusminus Studio. Conceptualisation, vendor contracts, implementation of branding to marketing, sales and day-to-day running, I led as Managing Director.",
+  "credit": "Logo, brand identity and website by Berlin-based Plusminus Studio. I handled the implementation of the branding and the marketing.",
   "hero": {
     "type": "lottie",
     "animation": "/js/dufte-emblem.json",
@@ -393,6 +393,54 @@
       "photos_title": "Dufte in pictures",
       "photos": [
         {
+          "image": "/a/du-ph-kantgaragen.webp",
+          "caption": "Kant-Garagenpalast, Kantstraße 127",
+          "w": 1661,
+          "h": 2400
+        },
+        {
+          "image": "/a/du-ph-bar-led.webp",
+          "caption": "The main bar under the LED ceiling",
+          "w": 2560,
+          "h": 1708
+        },
+        {
+          "image": "/a/du-ph-weinsprit.webp",
+          "caption": "Wein & Sprit bar",
+          "w": 2560,
+          "h": 1708
+        },
+        {
+          "image": "/a/du-ph-opening-bar.webp",
+          "caption": "Opening night at the bar",
+          "w": 1900,
+          "h": 1069
+        },
+        {
+          "image": "/a/du-ph-opening-garden.webp",
+          "caption": "Opening night in the beer garden",
+          "w": 2560,
+          "h": 1440
+        },
+        {
+          "image": "/a/du-ph-garden-day.webp",
+          "caption": "The beer garden by day",
+          "w": 2494,
+          "h": 1664
+        },
+        {
+          "image": "/a/du-ph-garden-night.webp",
+          "caption": "The beer garden at night",
+          "w": 2048,
+          "h": 2048
+        },
+        {
+          "image": "/a/du-ph-hall.webp",
+          "caption": "The food hall: Abuya, The Curried Cactus, Mani in Pasta, Tacho",
+          "w": 2494,
+          "h": 1664
+        },
+        {
           "image": "/a/du-ph-18.webp",
           "caption": "",
           "w": 1920,
@@ -482,6 +530,7 @@
   "walkthrough": true,
   "credit_logo": {
     "svg": "/l/plusminus.svg",
+    "wordmark": "/l/plusminus-wordmark.svg",
     "href": "https://plusminus.studio/",
     "label": "Plusminus Studio"
   }

@@ -985,4 +985,4 @@ text-shadow:0 1px 0 rgba(255,255,255,.55)}
 .crl svg{width:44px;height:auto;transition:transform .5s var(--ease)}
 .crl i{font-style:normal;opacity:.6;transition:transform .3s}
 .crl:hover{opacity:1}.crl:hover svg{transform:rotate(-6deg) scale(1.06)}.crl:hover i{transform:translate(2px,-2px)}
-.crl svg.wm{width:clamp(260px,34vw,440px);display:block}.crl:hover svg.wm{transform:none}.crl:has(.wm){margin-top:28px;cursor:pointer}
+.crl svg.wm{width:clamp(260px,34vw,440px);display:block}.crl:hover svg.wm{transform:none}.crl:has(.wm){display:flex;width:fit-content;margin-top:28px;cursor:pointer}

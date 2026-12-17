@@ -606,6 +606,8 @@ for _f in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
 # (e.g. a platform-injected /.netlify/scripts/* widget) is allowed to run.
 _own = " ".join("https://%s%s" % (_d, _p) for _d in ("felixbollen.com", "www.felixbollen.com")
                 for _p in ["/js/", "/a/"] + ["/" + os.path.basename(_j) for _j in glob.glob(os.path.join(OUT, "*.js"))])
+if MEDIA:
+    _own += " %s/a/ %s/js/" % (MEDIA.rstrip("/"), MEDIA.rstrip("/"))
 _csp = "script-src %s https://www.googletagmanager.com %s; object-src 'none'; base-uri 'self'" % (_own, " ".join(sorted(_hashes)))
 with open(os.path.join(OUT, "_headers"), "a", encoding="utf-8") as _h:
     for _r in sorted(_routes):
